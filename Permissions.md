@@ -44,6 +44,11 @@ Enough for the dashboard, users, groups, teams, files, and audit:
 | Service health / message center | `ServiceHealth.Read.All` |
 | Audit — sign-in / directory logs | `AuditLog.Read.All` |
 | Playbooks (onboard/offboard) | union of the permissions for the steps you enable |
+| Bulk / CSV runner | union of the permissions for the chosen operation (create users / licensing / groups) |
+| Temporary Access Pass (TAP) | `UserAuthenticationMethod.ReadWrite.All` |
+| Guest invitations (B2B) | `User.Invite.All` (or `Directory.ReadWrite.All`) |
+| App secret rotation | `Application.ReadWrite.All` |
+| Security review — CA policies + app consents | `Policy.Read.All`, `Application.Read.All` |
 | Offboarding extras — auto-reply (OOF), mail forwarding rule, hide from GAL, calendar share, remove from all groups | `MailboxSettings.ReadWrite`, `Mail.ReadWrite`, `User.ReadWrite.All`, `Calendars.ReadWrite`, `GroupMember.ReadWrite.All` (covered by `Group.ReadWrite.All` if you already grant it) |
 | Raw Graph playground | whatever the request you send requires |
 
