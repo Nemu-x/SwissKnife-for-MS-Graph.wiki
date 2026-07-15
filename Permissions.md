@@ -44,6 +44,7 @@ Enough for the dashboard, users, groups, teams, files, and audit:
 | Service health / message center | `ServiceHealth.Read.All` |
 | Audit — sign-in / directory logs | `AuditLog.Read.All` |
 | Playbooks (onboard/offboard) | union of the permissions for the steps you enable |
+| Offboarding extras — auto-reply (OOF), mail forwarding rule, hide from GAL, calendar share, remove from all groups | `MailboxSettings.ReadWrite`, `Mail.ReadWrite`, `User.ReadWrite.All`, `Calendars.ReadWrite`, `GroupMember.ReadWrite.All` (covered by `Group.ReadWrite.All` if you already grant it) |
 | Raw Graph playground | whatever the request you send requires |
 
 ## Notes
