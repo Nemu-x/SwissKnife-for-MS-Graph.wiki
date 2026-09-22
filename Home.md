@@ -8,6 +8,12 @@ A clean, fast Microsoft Graph desktop client for IT admins — **Wails · Go · 
 2. **[Azure App Registration](Azure-App-Registration)** — create the app and grant permissions.
 3. **[Connecting](Connecting)** — app-only vs delegated (device code) sign-in.
 
+## Using the app
+
+- **[Task-first UI](Task-First-UI)** — tiles, the Actions / Both / Data switch, the Ctrl+K palette.
+- **[Offboarding](Offboarding)** — the two-run flow and what every option does.
+- **[Teams Notifications](Teams-Notifications)** — a summary card in a channel when a playbook finishes.
+
 ## Reference
 
 - **[Permissions](Permissions)** — the Graph permission each feature needs.

@@ -5,19 +5,30 @@ or the [download site](https://nemu-x.github.io/SwissKnife-for-MS-Graph/).
 
 ## Windows
 
-- **Installer:** `SwissKnifeGraph-windows-amd64-installer.exe` — adds Start-menu shortcut and uninstaller.
-- **Portable:** `SwissKnifeGraph-windows-amd64.exe` — just run it, no install.
+- **Installer:** `SwissKnifeGraph-windows-amd64-installer.exe` — adds Start-menu shortcut and uninstaller (ARM64: `-arm64-installer.exe`, best-effort).
+- **Portable:** `SwissKnifeGraph-windows-amd64-portable.exe` — just run it, no install.
+
+Package managers *(pending first submission — the commands work once the packages are accepted)*:
+
+```powershell
+winget install Nemu-x.SwissKnifeGraph
+# or, portable build via Scoop:
+scoop bucket add nemu-x https://github.com/Nemu-x/scoop-bucket
+scoop install swissknife-graph
+```
 
 The build is currently unsigned, so SmartScreen may warn on first run — choose *More info → Run anyway*.
 
 ## macOS
 
-Download `SwissKnifeGraph-macos-universal.zip` (Apple Silicon + Intel), unzip, and move the app to Applications.
-It's not notarized yet, so if it's blocked:
+Download `SwissKnifeGraph-macos-arm64.dmg` (Apple Silicon) or `SwissKnifeGraph-macos-intel.dmg`, open it and drag the app to Applications.
+It's not notarized yet, so if it's blocked double-click "Fix Quarantine.command" inside the DMG, or run:
 
 ```bash
-xattr -dr com.apple.quarantine SwissKnifeGraph.app
+xattr -dr com.apple.quarantine /Applications/SwissKnifeGraph.app
 ```
+
+Homebrew *(pending first submission)*: `brew install --cask Nemu-x/tap/swissknife-graph`
 
 ## Linux
 
@@ -45,6 +56,14 @@ The public key is [`minisign.pub`](https://github.com/Nemu-x/SwissKnife-for-MS-G
 minisign -Vm SHA256SUMS.txt -P "$(cat minisign.pub)"
 sha256sum -c SHA256SUMS.txt
 ```
+
+### Signing status
+
+Windows and macOS builds are **not yet code-signed** — the signed checksum file is the way to verify
+what you downloaded. The release pipeline already contains gated steps for Azure Trusted Signing
+(Windows Authenticode) and Apple Developer ID signing + notarization (macOS); they switch on
+automatically once the certificates are in place. Details and progress:
+[`packaging/SIGNING.md`](https://github.com/Nemu-x/SwissKnife-for-MS-Graph/blob/main/packaging/SIGNING.md).
 
 ## Updating
 
