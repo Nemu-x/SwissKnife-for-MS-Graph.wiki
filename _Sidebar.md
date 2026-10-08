@@ -14,6 +14,7 @@
 - [Profile limits](Profile-Limits)
 - [On-prem AD](On-Prem-AD)
 - [Action packs](Action-Packs)
+- [Remote worker](Remote-Worker)
 - [Incident response](Incident-Response)
 - [Teams Notifications](Teams-Notifications)
 - [Security](Security)
