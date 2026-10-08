@@ -107,6 +107,12 @@ journalled in Run history and the local audit log.
 A read-only sibling tile, **Compare two people's access**, does steps 1–3
 without granting anything.
 
+## Explorer
+
+**Explorer** (under Dashboard in the sidebar, or *Browse objects* in Ctrl+K) starts from the
+object instead of the task: search users, groups or teams, pick one, and the actions that take
+it are listed. Opening one lands on its page with the panel open and the object already filled in.
+
 ## Other pages worth a look
 
 - **Audit** — "why can this person not sign in?" is a tile: one user's sign-ins,

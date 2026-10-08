@@ -46,6 +46,18 @@ stored in a small config file; the **client secret is stored only in your OS key
 (Windows Credential Manager / macOS Keychain / Linux Secret Service) — never in plain text.
 Reconnect later with one click from the profile list.
 
+### Partners (GDAP)
+
+A delegated profile can name a **customer tenant** (id or domain) you manage through granular
+delegated admin. Sign-in, Graph and Exchange then work in that customer's tenant; Exchange and
+Security & Compliance PowerShell connect with `-DelegatedOrganization`. The app registration must
+be multi-tenant and consented in the customer tenant.
+
+### Limits
+
+A saved profile can be limited to reading, to non-destructive changes, or to members of chosen
+groups — see **[Profile limits](Profile-Limits)**.
+
 ## Domain autocomplete (optional)
 
 Tick **Load tenant domains** on connect to fetch your verified domains — UPN fields then offer

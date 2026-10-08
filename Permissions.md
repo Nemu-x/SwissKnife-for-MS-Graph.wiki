@@ -91,6 +91,15 @@ Microsoft for **certificate** sign-in; use a certificate profile (**[Connecting]
 
 See **[Incident response](Incident-Response)**.
 
+## Reports, Intune, configuration
+
+| Feature | Permission(s) |
+| --- | --- |
+| Reports | see [Reports and Intune](Reports-and-Intune) — mostly `User.Read.All`, `AuditLog.Read.All`, `Reports.Read.All` |
+| Intune explorer | `DeviceManagementConfiguration.Read.All`, `DeviceManagementApps.Read.All` (assigning: `DeviceManagementConfiguration.ReadWrite.All`) |
+| Restore Conditional Access / named locations | `Policy.ReadWrite.ConditionalAccess`, `Policy.Read.All` |
+| Profile group scope | `GroupMember.Read.All` (or `Directory.Read.All`) |
+
 ## Notes
 
 - **Application vs Delegated:** app-only acts tenant-wide as the app; delegated (device code) acts
