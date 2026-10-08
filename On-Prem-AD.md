@@ -3,6 +3,10 @@
 The **On-prem AD** page works with your domain controllers over LDAP — no tenant connection
 needed, so hybrid admins can use both side by side.
 
+It is off by default: turn it on under **Settings → What you manage** (or the link on the Connect
+page). An on-prem-only setup can switch Microsoft 365 off there — the app then starts on this page
+and hides the tenant pages.
+
 ## Connecting
 
 Open **Directory connection** and add a connection:
