@@ -13,6 +13,21 @@ Acts as the application, tenant-wide, using the Application permissions you gran
 
 Best for automation-style admin work where you act on any user/resource in the tenant.
 
+## App-only (certificate)
+
+Same as the client-secret mode, but signs in with a certificate — the way Microsoft documents
+app-only **Exchange Online PowerShell**.
+
+1. Pick **App-only (certificate)**.
+2. Either **Choose a file** (an existing `.pfx` / `.pem`) and enter its password, or click
+   **Generate a new certificate**: the app creates a self-signed certificate valid for two years,
+   keeps the `.pfx` in its data folder and its password in your OS keychain (it is never shown).
+3. Upload the `.cer` it reveals to the app registration: *Entra admin center → App registrations →
+   your app → Certificates & secrets → Certificates → Upload certificate*.
+4. **Save** or **Connect**.
+
+Changing a profile's certificate file (or its sign-in mode) forgets the old password.
+
 ## Delegated (device code)
 
 Acts as **you** (the signed-in admin), limited to your own rights.

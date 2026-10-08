@@ -38,6 +38,9 @@ GUI does. Nothing is stored by the CLI itself.
 | `user <upn>` | user snapshot: profile, group membership, licenses |
 | `signins <upn> [--days 7] [--failed] [--top 50]` | sign-in log for one user |
 | `offboard <upn> --confirm <upn> [actions...]` | offboarding playbook (destructive) |
+| `compromised <upn> --confirm <upn> [--reset-password] [--reset-mfa] [--clear-forwarding] [--disable-rules]` | compromised-account response: block sign-in and revoke sessions, then the chosen clean-up; prints a temporary password once |
+| `action list` | every catalog action: id, danger level, fields, and whether it can run now (and on which backend) |
+| `action <id> field=value ... [--apply] [--confirm <target>]` | preview a catalog action (what would change); `--apply` makes the change, `--confirm` repeats the target of a destructive action |
 
 Global flags:
 
@@ -61,6 +64,8 @@ the UPN exactly (the same typed confirmation the GUI asks for).
 | `--hide-gal` | hide from address lists |
 | `--share-calendar <upn>` | share the calendar (read) |
 | `--remove-groups` | remove from all groups |
+| `--convert-shared` | convert the mailbox to a shared mailbox before licenses go (Exchange PowerShell) |
+| `--full-access <upn>` | give this person full access to the mailbox |
 | `--remove-licenses` | remove all licenses |
 | `--backup-to <upn>` / `--backup-folder <name>` / `--backup-chats` | copy OneDrive (and optionally Teams chats) to another user's drive, server-side |
 | `--intune retire\|wipe` | retire or wipe the user's Intune devices |

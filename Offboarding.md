@@ -56,6 +56,8 @@ Names below are the labels on the form.
 | **Forward mail to (inbox rule)** | Creates a server-side **inbox rule** "Offboarding: forward to …" that forwards every incoming message to the address you give. | Graph cannot set Exchange mailbox-level forwarding (`ForwardingSmtpAddress`); an inbox rule is the Graph-native equivalent and keeps working after the sign-in block. **A 403 on this step means `Mail.ReadWrite` (Application) is missing** — the auto-reply step uses a different permission, so one can succeed while the other fails. Also check that your tenant's outbound spam policy allows automatic forwarding if the target is external. |
 | **Hide from address lists (GAL)** | Sets `showInAddressList = false` on the user. | **Does not work for AD-synced users.** In a hybrid tenant the attribute is mastered on-premises; Graph answers with an error, and the change must be made in on-prem AD (`msExchHideFromAddressLists`) and synced. The playbook reports the step as failed with Graph's message. |
 | **Share calendar with (read-only)** | Adds a `calendarPermissions` entry with the *read* role for the person you name, so a manager can see the leaver's appointments. | Needs `Calendars.ReadWrite`. |
+| **Convert the mailbox to shared** | Turns the user mailbox into a **shared mailbox** (Exchange `Set-Mailbox -Type Shared`), so the mail survives when the licenses go. Runs before *Remove licenses*; when it succeeds, the Graph mailbox-type pre-flight is skipped (Graph reports the new type only after a delay). | Exchange PowerShell — see [PowerShell](PowerShell). A shared mailbox needs no license up to 50 GB. Part of the **phase 2** preset. |
+| **Give full mailbox access to** | Grants **FullAccess** on the leaver's mailbox to the person you name (usually the manager); it appears in their Outlook by itself (auto-mapping). | Exchange PowerShell. |
 | **Cancel the meetings they organise** | Finds future events **where the leaver is the organiser** (including recurring series whose master started in the past) and cancels them, so the attendees get a cancellation. Meetings they merely attend are left alone — those belong to somebody else. | Needs `Calendars.ReadWrite`. Opt-in. |
 
 ### Access
@@ -98,7 +100,7 @@ In the playbook the step runs right after the OneDrive backup and **before** *Re
 
 What it is not: a backup product (Microsoft positions these APIs for migration) and not a PST export. It does not replace converting the mailbox to shared; it is the option for "hand the mail to the manager and let the mailbox go".
 
-Permissions: `MailboxFolder.ReadWrite.All`, `MailboxItem.Read.All`, `MailboxItem.ImportExport.All` (application permissions). Exchange can limit them to specific mailboxes with *RBAC for Applications* (a management scope); without that scoping the app can reach every mailbox in the tenant.
+Permissions: `MailboxFolder.ReadWrite.All`, `MailboxItem.Read.All`, `MailboxItem.ImportExport.All` (application permissions). Consented tenant-wide they reach every mailbox. To limit the app to specific mailboxes, assign the equivalent *Exchange RBAC for Applications* role with a management scope instead of the tenant-wide consent: RBAC assignments add to Entra consents, they do not narrow them.
 
 ## Reading the report
 

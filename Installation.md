@@ -34,6 +34,8 @@ Homebrew *(pending first submission)*: `brew install --cask Nemu-x/tap/swissknif
 
 Packages: `.deb`, `.rpm`, or the portable `.tar.gz`. They need `webkit2gtk-4.1` and `gtk3` from your distro.
 
+AppImage: self-contained since 1.1.0 — GTK, WebKitGTK and its helper processes are bundled, so it runs on any distro with glibc 2.35 or newer (Ubuntu 22.04, Debian 12, current Fedora/Arch/openSUSE) without installing anything. `chmod +x` and run; the file is named `SwissKnifeGraph-x86_64.AppImage` / `SwissKnifeGraph-aarch64.AppImage`.
+
 ```bash
 # Debian/Ubuntu
 sudo apt install ./SwissKnifeGraph-linux-amd64.deb

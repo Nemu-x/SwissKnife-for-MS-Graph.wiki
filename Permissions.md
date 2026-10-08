@@ -57,10 +57,39 @@ Enough for the dashboard, users, groups, teams, files, and audit:
 | Offboarding — remove MFA methods | `UserAuthenticationMethod.ReadWrite.All` |
 | Offboarding — Intune retire / wipe per device | `DeviceManagementManagedDevices.PrivilegedOperations.All` |
 | Offboarding — delete registered Entra devices | `Device.ReadWrite.All` |
-| Offboarding — copy mailbox to another user (mailbox import/export APIs, GA May 2026) | `MailboxFolder.ReadWrite.All`, `MailboxItem.Read.All`, `MailboxItem.ImportExport.All` — application permissions; Exchange can scope them to specific mailboxes with RBAC for Applications (management scope), otherwise the app reaches every mailbox. Migration-grade, not a backup product; no PST. |
+| Offboarding — copy mailbox to another user (mailbox import/export APIs, GA May 2026) | `MailboxFolder.ReadWrite.All`, `MailboxItem.Read.All`, `MailboxItem.ImportExport.All` — application permissions, which reach every mailbox once consented. To limit the app to specific mailboxes, assign the equivalent Exchange RBAC for Applications role with a management scope *instead of* consenting these tenant-wide (RBAC adds to Entra consents, it does not narrow them). Migration-grade, not a backup product; no PST. |
 | Offboarding — shared-mailbox pre-flight check | `MailboxSettings.Read` (covered by `MailboxSettings.ReadWrite`) |
 | Offboarding — Teams chat backup *(preview)* | `Chat.Read.All` — **protected API**: besides admin consent, Microsoft must approve your app id via [the request form](https://aka.ms/teamsgraph/requestaccess); until then Graph answers 403 |
 | Raw Graph playground | whatever the request you send requires |
+
+## Exchange Online (send on behalf, folder sharing, full access, shared mailboxes…)
+
+Exchange tasks run on two backends; the app picks whichever is available and shows a badge
+(**Exchange** for the REST Admin API, **Exchange PS** for PowerShell) on the tile.
+
+| Backend | API permission on the app registration | Exchange role |
+| --- | --- | --- |
+| **Exchange Online Admin API** (REST, Preview) — send on behalf, calendar/inbox sharing | *Office 365 Exchange Online* → `Exchange.ManageAsAppV2` (Application) or `Exchange.ManageV2` (Delegated) | **Recipient Management** (or the Entra role *Exchange Administrator* on the app's service principal) |
+| **Exchange Online PowerShell** — full access, send as, convert to shared, forwarding, addresses, room booking, distribution lists, transport rules | *Office 365 Exchange Online* → `Exchange.ManageAsApp` (Application); delegated profiles use the signed-in admin's rights | *Exchange Administrator* (Entra) on the service principal, or a custom Exchange role group; transport rules need *Organization Management* or *Transport Rules* |
+
+Also on Graph: `Calendars.Read` and `Mail.ReadBasic.All` — sharing a folder looks up its real,
+localized name first (a Russian mailbox has «Календарь», not "Calendar").
+
+PowerShell needs **PowerShell 7.2+** and the **ExchangeOnlineManagement** module on the computer
+running the app — see **[PowerShell](PowerShell)**. App-only Exchange PowerShell is documented by
+Microsoft for **certificate** sign-in; use a certificate profile (**[Connecting](Connecting)**).
+
+## Incident response
+
+| Feature | Permission(s) |
+| --- | --- |
+| Find and delete a phishing email | `eDiscovery.ReadWrite.All`, `Domain.Read.All` + Purview **Organization Management** (Search And Purge) |
+| Suspicious inbox rules | `MailboxSettings.Read`, `Mail.ReadBasic.All`, `User.Read.All` |
+| Report an email to Microsoft | `ThreatSubmission.ReadWrite.All`, `Mail.ReadBasic.All` |
+| Block a sender, quarantine | Exchange PowerShell + Entra role *Security Administrator* (or *Exchange Administrator*) |
+| Compromised-account playbook | the above, plus `User.ReadWrite.All`, `UserAuthenticationMethod.ReadWrite.All`, `AuditLog.Read.All` |
+
+See **[Incident response](Incident-Response)**.
 
 ## Notes
 
