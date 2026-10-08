@@ -6,8 +6,16 @@ connected profile — you click the same tiles; the badge **Exchange PS** says w
 
 ## Setup
 
-1. Install **PowerShell 7.2 or later** — <https://aka.ms/powershell-release?tag=stable>
-   (Windows, macOS and Linux).
+1. Install **PowerShell 7.2 or later** — easiest from the app: **Settings → PowerShell → Install
+   PowerShell 7**. The app takes the current version from Microsoft's release information,
+   downloads the official package, checks it against the published SHA-256 (on Windows also its
+   Microsoft signature) and runs the system installer, which asks for admin rights once:
+   - **Windows** — the MSI, for all users, with Microsoft Update keeping it current;
+   - **macOS** — the signed `.pkg`, with the system password prompt;
+   - **Linux** — `snap install powershell` through the desktop's admin prompt when snap is there,
+     otherwise the commands for your distribution with copy buttons.
+
+   Prefer to do it yourself? The card links to Microsoft's install page.
 2. Open **Settings → PowerShell** in the app and click **Install** next to
    **ExchangeOnlineManagement** (installs from the PowerShell Gallery for the current user).
 3. Grant the Exchange permission and role — see **[Permissions](Permissions)**.
