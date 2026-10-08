@@ -13,6 +13,7 @@
 - [Configuration as code](Config-as-Code)
 - [Profile limits](Profile-Limits)
 - [On-prem AD](On-Prem-AD)
+- [Action packs](Action-Packs)
 - [Incident response](Incident-Response)
 - [Teams Notifications](Teams-Notifications)
 - [Security](Security)

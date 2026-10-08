@@ -14,6 +14,7 @@ A clean, fast Microsoft Graph desktop client for IT admins — **Wails · Go · 
 - **[Offboarding](Offboarding)** — the two-run flow and what every option does.
 - **[Reports and Intune](Reports-and-Intune)** — ready-made reports (also across tenants) and the Intune explorer.
 - **[Configuration as code](Config-as-Code)** — snapshots, export to git, restore, drift watch.
+- **[Action packs](Action-Packs)** — your own PowerShell actions as tiles, signed or reviewed before they run.
 - **[On-prem AD](On-Prem-AD)** — find, disable, unlock, reset passwords and group membership over LDAPS.
 - **[Profile limits](Profile-Limits)** — read-only or scoped profiles for shared and junior use.
 - **[Teams Notifications](Teams-Notifications)** — a summary card in a channel when a playbook finishes.
