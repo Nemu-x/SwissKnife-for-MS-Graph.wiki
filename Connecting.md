@@ -53,6 +53,9 @@ delegated admin. Sign-in, Graph and Exchange then work in that customer's tenant
 Security & Compliance PowerShell connect with `-DelegatedOrganization`. The app registration must
 be multi-tenant and consented in the customer tenant.
 
+> **Preview.** Built to Microsoft's documented GDAP flow but not yet verified on a live partner
+> tenant. If it fails for you, please open an issue with the error text.
+
 ### Limits
 
 A saved profile can be limited to reading, to non-destructive changes, or to members of chosen
