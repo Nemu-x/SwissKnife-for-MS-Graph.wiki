@@ -31,6 +31,11 @@ PowerShell; it needs no admin rights in Microsoft 365 itself.
 **Settings → Remote worker**: enter the worker's address and the code, then **Pair**. Check that
 the worker certificate shown matches the fingerprint the worker printed.
 
+Once paired, opening Settings checks the worker: **Online** or **Not answering** (with the
+reason), when it last answered, when it was paired, its version, and which modules it runs —
+or which are enabled there but missing. **Settings → Capabilities** shows, per action, whether it
+runs here or on the worker.
+
 ## Security
 
 - **Pinned mutual TLS 1.3.** Each side has its own self-signed certificate. The code binds the two

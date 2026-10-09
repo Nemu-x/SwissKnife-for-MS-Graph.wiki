@@ -31,8 +31,8 @@ internal catalog); a non-default hub is flagged.
    - **Cannot load** — the reason is shown (manifest error, unknown signing key, …).
 3. Its actions and workflows appear on their pages, marked *Pack: name*.
 
-A pack can be turned off. Add an author's minisign public key under **Trusted signing keys** to
-accept packs they sign.
+A pack can be turned off. Add an author's minisign public key under **Trusted signing keys**, with
+a publisher name, to accept packs they sign — they then show "Signed by <publisher>".
 
 ## What a pack may do
 
@@ -42,10 +42,18 @@ destructive step's confirmation is the workflow's own confirmation field — a w
 skip or choose it. The preview shows the changes grouped by step; a failing step stops the run
 unless the step says `onError: continue`.
 
-**Pack scripts** are **full PowerShell** in an Exchange Online or Teams session signed in with
-your connection — trust them like any admin script. SwissKnife adds guard rails:
+**Pack scripts** run in an Exchange Online or Teams session signed in with your connection, but
+restricted:
 
-- scripts run in their **own PowerShell process**, apart from the built-in actions;
+- a script may call **only the commands its pack declares** (plus a few that reach neither the
+  network nor the disk), each named literally — the PowerShell host checks every script before
+  running it;
+- it runs in **ConstrainedLanguage**: no .NET calls, no `Add-Type`, no dynamic code;
+- commands that run code, start processes or load modules can never be declared; commands that
+  reach the network or files can, and **Settings → Action packs** highlights them before you trust
+  the pack, along with the permissions the pack says it needs;
+- scripts run in their **own PowerShell process**, apart from the built-in actions, and only on
+  this computer (never on the worker);
 - **read-only mode** stops every script run, previews and reads included, and every run is in
   the audit log;
 - **profile limits** count a script's "read" as a change, and a profile limited to groups runs
@@ -53,6 +61,10 @@ your connection — trust them like any admin script. SwissKnife adds guard rail
 - a pack cannot skip or choose the confirmation of a destructive action.
 
 ## Writing a pack
+
+Workflow steps name built-in actions by their **capability** (`exchange.mailbox.fullAccess`) —
+**Settings → Capabilities** lists them, what each runs through now (Exchange REST, PowerShell here,
+or the worker) and why the others can't.
 
 See [`packs/README.md`](https://github.com/Nemu-x/SwissKnife-for-MS-Graph/tree/main/packs) and the
 samples [`security-basics`](https://github.com/Nemu-x/SwissKnife-for-MS-Graph/tree/main/packs/security-basics)

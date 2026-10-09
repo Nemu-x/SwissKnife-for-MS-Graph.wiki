@@ -24,9 +24,22 @@ new copy is complete.
 
 ## Restore from a snapshot
 
-**Restore from a snapshot** puts **Conditional Access policies** or **named locations** back as
-they were. The preview lists, per object, which fields differ; a policy that was deleted is
-recreated (it gets a new id). You confirm by typing `restore N`.
+**Restore from a snapshot** (Security page) puts a section back as it was in a snapshot:
+
+| Section | How | Notes |
+| --- | --- | --- |
+| Conditional Access policies, named locations | Graph | |
+| Intune configuration profiles and compliance policies | Graph | settings **and assignments**; a deleted policy is recreated and assigned again |
+| Exchange organization settings | PowerShell `Set-OrganizationConfig` | |
+| Exchange transport rules | PowerShell `Set-TransportRule`, `Enable-/Disable-TransportRule` | name, mode, on/off; a deleted rule cannot be recreated (the snapshot keeps too little of it) |
+| Teams meeting policies | PowerShell `Set-/New-CsTeamsMeetingPolicy` | a deleted policy is recreated |
+
+Or pick **Everything since the snapshot**: one preview with a group per section, in an order that
+works (named locations before the policies that use them). A section that cannot be read now — no
+PowerShell, no permission — is listed as skipped and the rest still restores.
+
+The preview lists, per object, which fields differ; deleted objects get a new id when recreated.
+You confirm by typing `restore N`.
 
 Safety rails:
 
@@ -36,8 +49,17 @@ Safety rails:
   new location by name. If the location cannot be found, the plan stops and tells you to restore
   the named locations first.
 - An object deleted and recreated by hand under the same name is updated, not duplicated.
+- Intune: values Intune sets itself (update-ring pause and rollback dates) and values read back
+  masked (product keys) are never written; a profile with **encrypted OMA-URI settings** is left
+  to you (Graph never returns those values). Assignments to groups deleted since are left out,
+  with a note. A recreated compliance policy gets the snapshot's non-compliance actions (grace
+  period, notifications) — snapshots taken before 2.0 don't have them, and the preview says so.
+- Values that were empty in the snapshot are not cleared, and transport rule priorities are not
+  changed.
 
-Needs `Policy.ReadWrite.ConditionalAccess` and `Policy.Read.All`.
+Needs `Policy.ReadWrite.ConditionalAccess` and `Policy.Read.All` (Conditional Access),
+`DeviceManagementConfiguration.ReadWrite.All` (Intune), Exchange Organization Management and
+Teams Administrator for the PowerShell sections.
 
 ## Drift watch
 
